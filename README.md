@@ -213,10 +213,23 @@ identical verdicts on all seven. They differ on severity — AG1 a 23× inverted
 spread against a 2.33× target — so the fair summary is **roughly the right dynamic range in the
 wrong order**. AG1 and AG2 share a lineage, so this is two checks, not two independent ones.
 
-AlphaGenome also shows `final`'s signal staying high past the last gene, a read-through pattern. A
-candidate cause is in the sequence: a premature `AATAAA` **34 bp after the mScarlet stop codon**,
-present in all three lab sequences, which **Borzoi is effectively blind to** (RNA+ 0.269 with it,
-0.250 without). It will never be optimised away because the design oracle cannot see it.
+AlphaGenome also shows `final`'s signal staying high past the last gene, a read-through pattern.
+There is a premature `AATAAA` **34 bp after the mScarlet stop codon** in all three lab sequences,
+which **Borzoi is effectively blind to** (RNA+ 0.269 with it, 0.250 without), and it was the obvious
+candidate. **I tested it, and it is not the cause.** `AATAAA` → `AAGAAA` is one substitution and the
+standard way to kill a polyA signal; applied to `final` and to `B_cage_rna_floor`, with every CDS
+byte identical:
+
+| | just past the signal | past the last gene | ladder order |
+|---|---|---|---|
+| `final` | +2.9% | +0.1% | still wrong |
+| `B_cage_rna_floor` | **+11.1%** | +2.2% | still wrong |
+
+The signal is real but weak, and the effect decays with distance exactly as early termination should
+(+11.1% → +10.3% → +6.6% → +2.2% for the floor arm). It does not reach the last gene and it does not
+move the ladder: both models still put the genes in the wrong order, in both designs. So the read-through
+has another cause, and **the ladder disagreement is not a sequence liability I can point at**.
+[table19](data/tables/table19_pas_mutation.csv), `code/analyze_pas_mutation.py`.
 
 **This is why flow cytometry should come first.** It is the one measurement no model gets a vote on,
 and the three fluorophores (457 / 507 / 594 nm) give three clean channels. Judge on the
@@ -446,6 +459,7 @@ borzoi-cage-necessity/
 `table16_promoter_specificity.csv` | promoter DNase vs untouched background, 6 designs x 3 models
 `table17_real_genes.csv` | twelve real K562 genes: CAGE, PRO-cap, RNA-seq, DNase, ATAC, antisense ratios, TSS offset and initiation width
 `table18_designed_vs_real.csv` | designed and real promoters scored on identical columns
+`table19_pas_mutation.csv` | the premature polyA signal killed in two designs, scored in AG1 and AG2
 
 ---
 
@@ -522,10 +536,10 @@ one model, so the offset does not affect any conclusion.
    confirmed with the authors. Worth up to **437×** in predicted CAGE and free to get right. My
    runs all use real AAVS1; across ten real loci the spread is only 1.55×, so any real locus is
    fine and synthetic padding is not.
-3. **Is the premature `AATAAA` 34 bp after the mScarlet stop causing the read-through AlphaGenome
-   sees?** Concrete and cheap to test: mutate it, rescore in AlphaGenome, see whether the
-   post-TagBFP signal drops and the ladder order recovers. Borzoi cannot answer because it is
-   effectively blind to the motif (RNA+ 0.269 with it, 0.250 without).
+3. **What does cause the read-through, and the ladder disagreement?** The premature `AATAAA` was
+   the obvious candidate and it is ruled out (see [§5](#5-what-does-not-survive-an-independent-model)):
+   killing it changes RNA past the last gene by 0.1–2.2% and leaves the order wrong in both models.
+   Whatever AlphaGenome is responding to is not that motif.
 4. **Why do the objective terms not compose?** With a per-gene floor, reverse-strand suppression
    alone gives 114.1% CAGE and H3K4me1 suppression alone gives 10.07 promoter character. Combining
    them gives neither (75.5%) and RNA collapses to 54.3%. The weight space is not smooth and no

@@ -88,7 +88,7 @@ mScarlet and RFP3 land within one bin. eGFP is off by 2–5 bins (64–160 bp).
 ## Liabilities found in the design
 
 1. **Premature polyadenylation signal.** `AATAAA` sits **34 bp after the mScarlet stop**, unchanged
-   from the Markov backbone, which would truncate the intended 1,056 bp 3′UTR. Borzoi is blind to
+   from the Markov backbone, which would truncate the intended 1,056 bp 3′UTR. **Tested and ruled out as the cause of AlphaGenome's read-through** - [table19](../data/tables/table19_pas_mutation.csv). The signal is real but weak: inactivating it raises local RNA by 11.1% in `B_cage_rna_floor` and 2.9% in `final`, decaying to 2.2% and 0.1% past the last gene, with no change to the ladder order. Borzoi is blind to
    it: RNA+ is 0.269 before versus 0.250 after the signal, so there is no truncation penalty in the
    oracle and the liability survives optimization. **Open experimental risk.**
 2. **Upstream in-frame ATG at 14607.** Ledidi removed the two in-frame stop codons that the Markov
