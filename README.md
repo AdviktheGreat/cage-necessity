@@ -281,6 +281,31 @@ The dual-oracle arm turned this from a correlation into a demonstration: adding 
 oracle to the loss did not help, because both got fooled. **The fix is not a better loss or more
 oracles in it; it is holding a model back.**
 
+### What that means for the pipeline
+
+Each stage has a stricter independence requirement than the one before it, which is why the
+readouts should differ at each stage:
+
+| stage | the constraint | readouts |
+|---|---|---|
+| design | must be differentiable | CAGE + RNA + a per-gene floor |
+| **in-silico filter** | **must be absent from the loss** | **DNase + PRO-cap** |
+| wet lab | must have no model in it | flow cytometry, then PRO-cap |
+
+The middle row is the one worth changing. The lab currently filters on CAGE and RNA-seq, the
+same two readouts the optimiser spent 600 iterations pushing, which is close to asking the
+optimiser to grade its own work. DNase and PRO-cap cost nothing extra and are already being
+computed.
+
+CAGE belongs in the objective anyway, despite being the weakest of the three readouts, because
+**creating a promoter and verifying one are different jobs**. CAGE is the only differentiable
+initiation signal that covers a whole locus, and CAGE with a per-gene floor is the only
+objective here that produced three promoters at once. As a *filter* it is disqualified twice:
+it was in the loss, and it is the worst of the three at telling a gene on from off
+([§8](#8-what-real-genes-look-like)). It is in the loop for tooling reasons rather than
+biological ones — AlphaGenome cannot be backpropagated, and Borzoi has **zero** PRO-cap tracks
+of 7,611.
+
 ---
 
 ## 8. What real genes look like
