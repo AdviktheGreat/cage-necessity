@@ -156,7 +156,11 @@ Two caveats that keep this from being a verdict:
   **post-TagBFP 0.631**). That is a read-through pattern, not three independent genes. Arm B by
   contrast gives three discrete declining blocks ending at 0.013, which is what an independent
   three-gene locus should look like. The premature `AATAAA` 34 bp after the mScarlet stop
-  ([docs/02](02-sequence-analysis. **Tested and ruled out** - see `code/analyze_pas_mutation.py` and [table19](../data/tables/table19_pas_mutation.csv): killing the signal moves RNA past the last gene by 0.1-2.2% and leaves the ladder order wrong in both AlphaGenome versions.md)) is a candidate cause, and **Borzoi is blind to it**.
+  ([docs/02](02-sequence-analysis.md)) was the obvious candidate, and **Borzoi is blind to it**.
+  **Tested and ruled out:** killing the signal with one substitution moves RNA past the last gene
+  by 0.1-2.2% and leaves the ladder order wrong in both AlphaGenome versions, in both designs
+  tested. See `code/analyze_pas_mutation.py` and
+  [table19](../data/tables/table19_pas_mutation.csv).
 
 Recorded as [correction 21](08-corrections.md). Arm B getting the order right is **not** a claim
 that arm B is the better design — its ratio is 13.2 : 6.2 : 1.0, far steeper than the target, and
