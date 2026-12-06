@@ -9,7 +9,7 @@ Pinglay-lab draft. The designs are ~20 kb loci carrying three fluorescent-protei
 prediction, not a measurement.
 
 Author: Advik Anand (<advikanand7@gmail.com>)
-Started 26 October 2026 · last updated 15 November 2026
+Started 26 October 2026 · last updated 6 December 2026
 Twenty-two corrections are logged in [docs/08](docs/08-corrections.md), including one that retracts
 a finding published three days earlier.
 
@@ -28,6 +28,7 @@ stated ideal: *"ideally we don't want to have to tell the model where we want DN
 | Can we avoid specifying DNase? | **Yes, but you cannot get there from RNA alone.** Specify initiation; accessibility follows. | [§4](#4-the-stated-ideal-not-naming-dnase) |
 | Is the 7 : 5 : 3 ladder achieved? | **Unresolved.** Borzoi says yes for 7 of 7 designs; two independent models say 3 of 7. | [§5](#5-what-does-not-survive-an-independent-model) |
 | Why does CAGE work? | It installs CpG islands. But that is only half of what a promoter needs. | [§6](#6-why-cage-works-and-why-that-is-only-half-the-story) |
+| **What do these readouts look like at real genes?** | Added on request. **CAGE is the worst of the three at telling a gene on from off** (46× vs 3,507× for PRO-cap), and real promoters fire 20× sharper than designed ones. | [§8](#8-what-real-genes-look-like) |
 
 **One sentence for the whole project:** a readout that was in the design objective is a progress
 meter, not evidence — so judge these designs on DNase and PRO-cap, which were never optimised, and
@@ -269,6 +270,63 @@ oracles in it; it is holding a model back.**
 
 ---
 
+## 8. What real genes look like
+
+Asked for directly: *"for like 5-10 genes, plot the cage, rnaseq and procap predictions for a
+cell type just so we can get a sense of how these look like for genes in the genome."*
+
+Twelve genes in K562 through AlphaGenome 1, the only model here that gives all three readouts
+for one cell type at 1 bp and sits in no design loss. Six CpG-island housekeeping genes, an
+oncogene, three erythroid genes that should be on because K562 is erythroleukemia, and three
+genes of the wrong tissue to set a real OFF floor.
+
+![real gene survey](figures/fig22_real_gene_survey.png)
+
+**CAGE is the worst of the three readouts at telling a gene on from off.** Median over the six
+active housekeeping genes divided by the median over the three silent ones:
+
+| readout | active | silent | separation |
+|---|---|---|---|
+| CAGE | 28,202 | 608 | **46×** |
+| DNase | 53.0 | 0.37 | **144×** |
+| PRO-cap | 5,816 | 1.7 | **3,507×** |
+
+ALB and NEFL carry this result. Both are definitively off in K562 (RNA exactly 0.00, DNase 0.13
+and 0.37, PRO-cap 1.5 and 5.4), yet CAGE predicts **1,101** and **608** at their promoters,
+within 20× of MYC. Filtering designs on CAGE means filtering on the least discriminating of
+the three readouts available, by 76× against PRO-cap.
+
+**CAGE also cannot see antisense.** At the same six promoters the antisense/sense ratio is
+0.044 in PRO-cap and **0.0009** in CAGE. Real promoters are divergently transcribed and PRO-cap
+reports it; CAGE puts antisense at a thousandth of sense. That is a second, independent reason
+the orientation index retracted in [correction 18](docs/08-corrections.md) could not have
+worked, on top of the window-placement error diagnosed at the time.
+
+**Real promoters fire at one base. The designs smear over forty.** PRO-cap width at half
+maximum, measured only where there is initiation to measure:
+
+| | widths (bp) | median |
+|---|---|---|
+| real active promoters | 1, 2, 2, 2, 4, 8 | **2** |
+| designed promoters | 1, 32, 53, 309 | **42** |
+
+Borzoi's CAGE is binned at 32 bp, so it cannot express this difference, which is why no earlier
+figure here showed it. Magnitude is still far off too: real active promoters sit at a median
+PRO-cap of 5,816, the best designed promoter reaches 519 and the median designed promoter 17,
+against 1.7 for a dead gene.
+
+![designed against real](figures/fig23_designed_vs_real.png)
+
+Three of twelve designed promoters pass the divergence criterion, against six of six real ones.
+
+Caveat that cuts against the headline: **AlphaGenome was trained on these loci**, so real-gene
+predictions are closer to recall than to prediction while synthetic sequence is out of
+distribution. Part of the gap is a distribution gap. Full treatment, including two bugs this
+work caught and an audit showing they changed no published number, in
+[docs/17](docs/17-real-genes.md).
+
+---
+
 ## Recommendations
 
 Ordered by how much they change what the lab does. Two recommendations that stood here in earlier
@@ -319,7 +377,8 @@ This README carries only what answers the questions the lab actually asked. The 
 
 | Where | What |
 |---|---|
-| [docs/15](docs/15-findings-index.md) | **Full findings index**, all 21, including the 11 that predate the reframe |
+| [docs/15](docs/15-findings-index.md) | **Full findings index**, all 22, including the 11 that predate the reframe |
+| [docs/17](docs/17-real-genes.md) | **What CAGE, RNA-seq and PRO-cap look like at twelve real K562 genes**, and how far the designs are from them |
 | [docs/16](docs/16-early-exploration.md) | The original CAGE-necessity framing and its results |
 | [docs/05](docs/05-ism-mechanism.md), [docs/06](docs/06-objective-ablations.md) | 5,400-mutant ISM and the first six objective arms |
 | [docs/10](docs/10-multitrack-chromatin.md) | 24 objective variants: chromatin marks, antisense penalties, budget and edit-penalty sweeps, 11 genomic contexts |
@@ -352,8 +411,9 @@ borzoi-cage-necessity/
 │   ├── 12-procap-crossmodel.md   ProCapNet validation (superseded in part by 13)
 │   ├── 13-alphagenome-arbitration.md  AlphaGenome 1 and 2 as independent arbiters
 │   ├── 14-dual-oracle.md         two initiation oracles in one loss
-│   ├── 15-findings-index.md      full findings index (all 21)
-│   └── 16-early-exploration.md   the original CAGE-necessity framing
+│   ├── 15-findings-index.md      full findings index (all 22)
+│   ├── 16-early-exploration.md   the original CAGE-necessity framing
+│   └── 17-real-genes.md          real genes as the yardstick
 ├── figures/                      21 figures (PNG)
 ├── data/
 │   ├── README.md                 index of every data file and its origin
@@ -383,7 +443,9 @@ borzoi-cage-necessity/
 `table13_alphagenome.csv` | AlphaGenome 1 vs ProCapNet vs Borzoi, with divergence verdicts and TSS precision
 `table14_alphagenome2.csv` | Borzoi vs AG1 vs AG2 on the RNA ladder, DNase, ATAC, scATAC and methylation
 `table15_dual_oracle.csv` | the dual-oracle arm across all four models, per gene
-`table16_promoter_specificity.csv` | promoter DNase vs untouched background, 6 designs x 3 models |
+`table16_promoter_specificity.csv` | promoter DNase vs untouched background, 6 designs x 3 models
+`table17_real_genes.csv` | twelve real K562 genes: CAGE, PRO-cap, RNA-seq, DNase, ATAC, antisense ratios, TSS offset and initiation width
+`table18_designed_vs_real.csv` | designed and real promoters scored on identical columns
 
 ---
 

@@ -33,6 +33,10 @@ RFP-family protein. See [../docs/02-sequence-analysis.md](../docs/02-sequence-an
 `alphagenome_summary.json` | AAVS1 | AlphaGenome 1: 8 designs + 3 real promoters × CAGE, PRO-cap, DNase, ATAC, RNA. In no design loss. |
 `alphagenome2_summary.json` | AAVS1 | AlphaGenome 2 (API-only, no PRO-cap): adds scATAC and methylation. `columns_used` records the CAGE track, see [docs/13 §10](../docs/13-alphagenome-arbitration.md). | |
 `borzoi_profiles.npz` | AAVS1 | **Whole-construct Borzoi profiles**, 6 designs x 5 tracks x 624 bins, plus the requested CAGE and RNA patterns. Input for [fig19](../figures/fig19_designed_vs_heldout.png); plotting these is what caught [correction 22](../docs/08-corrections.md). |
+`real_genes.npz` | hg38 | **Real-gene profiles**, 12 K562 genes x 5 outputs x sense/anti at 1 bp for +-3 kb of the TSS, plus 50 kb binned bodies. Every gene oriented so transcription runs left to right. Input for [fig22](../figures/fig22_real_gene_survey.png)
+`real_genes.json` | hg38 | Per-gene metrics for the same twelve genes, with the Ensembl canonical transcript ID, the resolved TSS and a `columns_used` provenance field
+`compare_profiles.npz` | both | PRO-cap profiles for designed and real promoters on one footing, +-1 kb. Input for [fig23](../figures/fig23_designed_vs_real.png)
+`compare_designed_vs_real.json` | both | Designed and real promoters scored on identical columns
 `dnase_traces.npz` | AAVS1 | AlphaGenome 1 and 2 DNase at 1 bp across the construct, 6 designs. Keys `ag1|<design>` / `ag2|<design>`; add `margin`=1000 to design coordinates. |
 
 The two `randomflank_*` files are retained for the record only. They were computed with
@@ -54,11 +58,12 @@ seed (20261027) and fetches them from the UCSC REST API.
 
 ## `tables/`
 
-Sixteen CSV tables, documented in the [README](../README.md#result-tables).
+Eighteen CSV tables, documented in the [README](../README.md#result-tables).
 `table8_track_coupling.csv` is regenerated from `table2` by `code/analyze_track_coupling.py`;
 `table9_procapnet_motifs.csv` by `code/analyze_procapnet_motifs.py`;
 `table11_random_loci.csv` by `code/make_table11_loci.py`;
 `table10_multitrack_arms.csv` by `code/make_table10_multitrack.py`, which iterates a hardcoded description map — **a new design arm must be added there or it will be scored but not tabulated**.
+`table17_real_genes.csv` and `table18_designed_vs_real.csv` by `code/make_fig22_fig23_real_genes.py`, from predictions produced by `modal run code/alphagenome_app.py::realgenes`.
 
 ## Coordinate conventions
 

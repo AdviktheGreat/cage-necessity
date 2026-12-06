@@ -1,0 +1,482 @@
+[
+ {
+  "gene": "GAPDH",
+  "class": "housekeeping, CpG island",
+  "ensembl": "ENST00000229239",
+  "chrom": "chr12",
+  "tss": 6534517,
+  "strand": 1,
+  "procap_sense": 9277.234375,
+  "procap_anti": 952.789306640625,
+  "procap_peak_offset": -1,
+  "procap_fwhm": 4,
+  "cage_sense": 101880.03125,
+  "cage_anti": 112.98506164550781,
+  "cage_area160": 62645.6484375,
+  "dnase_max": 59.0,
+  "atac_max": 34.5,
+  "rna_body_mean": 8.854524612426758,
+  "procap_ratio": 0.10270186869571515,
+  "cage_ratio": 0.0011090010501494405,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "ACTB",
+  "class": "housekeeping, CpG island",
+  "ensembl": "ENST00000646664",
+  "chrom": "chr7",
+  "tss": 5530601,
+  "strand": -1,
+  "procap_sense": 12223.609375,
+  "procap_anti": 620.9324340820312,
+  "procap_peak_offset": 1,
+  "procap_fwhm": 1,
+  "cage_sense": 137812.5625,
+  "cage_anti": 22.650009155273438,
+  "cage_area160": 121931.3671875,
+  "dnase_max": 25.125,
+  "atac_max": 30.25,
+  "rna_body_mean": 39.13628387451172,
+  "procap_ratio": 0.05079779752713435,
+  "cage_ratio": 0.00016435373339258123,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "RPL13A",
+  "class": "housekeeping, CpG island",
+  "ensembl": "ENST00000391857",
+  "chrom": "chr19",
+  "tss": 49487608,
+  "strand": 1,
+  "procap_sense": 5648.203125,
+  "procap_anti": 68.18215942382812,
+  "procap_peak_offset": -1,
+  "procap_fwhm": 2,
+  "cage_sense": 21334.1015625,
+  "cage_anti": 6.5870208740234375,
+  "cage_area160": 5507.46630859375,
+  "dnase_max": 84.0,
+  "atac_max": 34.5,
+  "rna_body_mean": 1.5478708744049072,
+  "procap_ratio": 0.012071477939956015,
+  "cage_ratio": 0.00030875548495568094,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "PGK1",
+  "class": "housekeeping, CpG island",
+  "ensembl": "ENST00000373316",
+  "chrom": "chrX",
+  "tss": 78104248,
+  "strand": 1,
+  "procap_sense": 4556.59375,
+  "procap_anti": 173.38461303710938,
+  "procap_peak_offset": -1,
+  "procap_fwhm": 8,
+  "cage_sense": 35069.0,
+  "cage_anti": 24.201446533203125,
+  "cage_area160": 24769.373046875,
+  "dnase_max": 59.0,
+  "atac_max": 35.5,
+  "rna_body_mean": 2.5389130115509033,
+  "procap_ratio": 0.0380513652412198,
+  "cage_ratio": 0.0006901093995609548,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "EEF1A1",
+  "class": "housekeeping, CpG island",
+  "ensembl": "ENST00000309268",
+  "chrom": "chr6",
+  "tss": 73521032,
+  "strand": -1,
+  "procap_sense": 5984.259765625,
+  "procap_anti": 113.2113037109375,
+  "procap_peak_offset": 1,
+  "procap_fwhm": 2,
+  "cage_sense": 10342.73828125,
+  "cage_anti": 15.89483642578125,
+  "cage_area160": 8402.7705078125,
+  "dnase_max": 47.0,
+  "atac_max": 26.75,
+  "rna_body_mean": 59.350364685058594,
+  "procap_ratio": 0.018918180049811665,
+  "cage_ratio": 0.0015368112383348674,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "MYC",
+  "class": "oncogene, high in K562",
+  "ensembl": "ENST00000621592",
+  "chrom": "chr8",
+  "tss": 127736231,
+  "strand": 1,
+  "procap_sense": 2700.5771484375,
+  "procap_anti": 1619.664794921875,
+  "procap_peak_offset": -1,
+  "procap_fwhm": 2,
+  "cage_sense": 8697.6259765625,
+  "cage_anti": 51.812164306640625,
+  "cage_area160": 5921.869140625,
+  "dnase_max": 35.75,
+  "atac_max": 26.75,
+  "rna_body_mean": 1.1485960483551025,
+  "procap_ratio": 0.5997476487050113,
+  "cage_ratio": 0.00595704672128451,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "GATA1",
+  "class": "erythroid master TF (K562)",
+  "ensembl": "ENST00000376670",
+  "chrom": "chrX",
+  "tss": 48786590,
+  "strand": 1,
+  "procap_sense": 743.875,
+  "procap_anti": 121.11050415039062,
+  "procap_peak_offset": -1,
+  "procap_fwhm": 50,
+  "cage_sense": 12322.375,
+  "cage_anti": 117.8936767578125,
+  "cage_area160": 4808.458984375,
+  "dnase_max": 8.0,
+  "atac_max": 13.125,
+  "rna_body_mean": 0.4529331624507904,
+  "procap_ratio": 0.16281028956530416,
+  "cage_ratio": 0.009567447570603273,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "TAL1",
+  "class": "erythroid TF (K562)",
+  "ensembl": "ENST00000691006",
+  "chrom": "chr1",
+  "tss": 47232225,
+  "strand": -1,
+  "procap_sense": 494.732421875,
+  "procap_anti": 546.1114501953125,
+  "procap_peak_offset": 337,
+  "procap_fwhm": 328,
+  "cage_sense": 1274.0078125,
+  "cage_anti": 100.9249267578125,
+  "cage_area160": 1336.2275390625,
+  "dnase_max": 19.75,
+  "atac_max": 15.8125,
+  "rna_body_mean": 0.9950860142707825,
+  "procap_ratio": 1.1038521553238612,
+  "cage_ratio": 0.07921845201228897,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "HBG1",
+  "class": "fetal globin, TATA box (K562)",
+  "ensembl": "ENST00000330597",
+  "chrom": "chr11",
+  "tss": 5249857,
+  "strand": -1,
+  "procap_sense": 591.9921875,
+  "procap_anti": 182.30026245117188,
+  "procap_peak_offset": -1,
+  "procap_fwhm": 3,
+  "cage_sense": 5907.9453125,
+  "cage_anti": 27.97052001953125,
+  "cage_area160": 2769.90478515625,
+  "dnase_max": 7.21875,
+  "atac_max": 16.75,
+  "rna_body_mean": 6.127835273742676,
+  "procap_ratio": 0.30794369638733093,
+  "cage_ratio": 0.004734390475881923,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "ALB",
+  "class": "liver - expected OFF",
+  "ensembl": "ENST00000295897",
+  "chrom": "chr4",
+  "tss": 73404287,
+  "strand": 1,
+  "procap_sense": 1.4868011474609375,
+  "procap_anti": 0.03257906436920166,
+  "procap_peak_offset": -1,
+  "procap_fwhm": 1,
+  "cage_sense": 1100.9464111328125,
+  "cage_anti": 0.0487748384475708,
+  "cage_area160": 265.5149230957031,
+  "dnase_max": 0.130859375,
+  "atac_max": 0.421875,
+  "rna_body_mean": 0.000398740463424474,
+  "procap_ratio": 0.02191218672708053,
+  "cage_ratio": 4.430264539159922e-05,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "MYOD1",
+  "class": "muscle - expected OFF",
+  "ensembl": "ENST00000250003",
+  "chrom": "chr11",
+  "tss": 17719571,
+  "strand": 1,
+  "procap_sense": 1.658670425415039,
+  "procap_anti": 1.327275037765503,
+  "procap_peak_offset": -30,
+  "procap_fwhm": 172,
+  "cage_sense": 1.8606948852539062,
+  "cage_anti": 0.18216609954833984,
+  "cage_area160": 1.824336051940918,
+  "dnase_max": 0.7890625,
+  "atac_max": 3.375,
+  "rna_body_mean": 0.0002659356396179646,
+  "procap_ratio": 0.8002041981506887,
+  "cage_ratio": 0.09790218750640671,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ },
+ {
+  "gene": "NEFL",
+  "class": "neuron - expected OFF",
+  "ensembl": "ENST00000610854",
+  "chrom": "chr8",
+  "tss": 24956612,
+  "strand": -1,
+  "procap_sense": 5.43658447265625,
+  "procap_anti": 1.4178752899169922,
+  "procap_peak_offset": 1,
+  "procap_fwhm": 1,
+  "cage_sense": 608.2655639648438,
+  "cage_anti": 0.16632747650146484,
+  "cage_area160": 552.9901123046875,
+  "dnase_max": 0.3671875,
+  "atac_max": 0.875,
+  "rna_body_mean": 0.0012789703905582428,
+  "procap_ratio": 0.2608025860810796,
+  "cage_ratio": 0.0002734454921585503,
+  "columns_used": {
+   "cage": {
+    "+": 0,
+    "-": 1
+   },
+   "procap": {
+    "+": 0,
+    "-": 1
+   },
+   "dnase": {
+    ".": 0
+   },
+   "atac": {
+    ".": 0
+   },
+   "rna_seq": {
+    "+": 0,
+    "-": 2
+   }
+  }
+ }
+]
